@@ -17,7 +17,6 @@ final class CategorieController extends AbstractController
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $categorie = new Categorie();
-        $categorie->setNom('');
 
         $form = $this->createForm(CategorieType::class, $categorie);
         $form->handleRequest($request);
@@ -26,10 +25,10 @@ final class CategorieController extends AbstractController
             $entityManager->persist($categorie);
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_categorie_new');
+            return $this->redirectToRoute('app_livre');
         }
 
-        return $this->render('categorie/index.html.twig', [
+        return $this->render('categorie/new.html.twig', [
             'form' => $form,
         ]);
     }

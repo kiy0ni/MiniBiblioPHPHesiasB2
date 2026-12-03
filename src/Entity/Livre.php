@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\LivreRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: LivreRepository::class)]
 class Livre
@@ -14,12 +15,16 @@ class Livre
     #[ORM\Column]
     private ?int $id = null;
 
+    #[Assert\NotBlank]
     #[ORM\Column(length: 255)]
     private ?string $titre = null;
 
+    #[Assert\NotBlank]
     #[ORM\Column(length: 255)]
     private ?string $auteur = null;
 
+    #[Assert\NotNull]
+    #[Assert\Range(min: 1450, maxPropertyPath: 'anneeEnCours')]
     #[ORM\Column]
     private ?int $annee = null;
 
@@ -93,5 +98,10 @@ class Livre
         $this->categorie = $categorie;
 
         return $this;
+    }
+
+    public function getAnneeEnCours(): int
+    {
+        return (int) date('Y');
     }
 }

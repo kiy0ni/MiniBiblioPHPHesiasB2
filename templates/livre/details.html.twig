@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails de {{livre.titre}} - MiniBiblio{% endblock %}
+
+{% block body %}
+    <h1>{{ livre.titre }} - {{ livre.auteur }}</h1>
+    <h2>Catégorie: {{ livre.categorie.nom }}</h2>
+
+    {% if livre.resume is not null %}
+        <p><strong>Description:</strong> {{ livre.resume }} </p>
+    {% endif %}
+
+    <a href="{{ path('app_livre_modify', {id: livre.id}) }}">Modifier</a>
+    <a href="{{ path('app_livre_delete', {id: livre.id}) }}">Supprimer</a>
+{% endblock %}

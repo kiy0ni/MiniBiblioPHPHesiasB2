@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des livres - MiniBiblio{% endblock %}
+
+{% block body %}
+    <h1>Voici nos livres :</h1>
+
+    {% for livre in livres %}
+        <hr>
+        <p>
+            {{ livre.titre }} - {{ livre.auteur }} ({{ livre.categorie.nom }})
+            <a href="{{ path('app_livre_details', {id: livre.id}) }}">Voir plus</a>
+        </p>
+    {% endfor %}
+{% endblock %}
