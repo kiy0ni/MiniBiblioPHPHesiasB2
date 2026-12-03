@@ -1,0 +1,31 @@
+info:
+  name: Modification d'un livre
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://localhost:8000/api/livres/{{id}}
+  body:
+    type: json
+    data: |-
+      {
+          "titre": "Stupeur et Tremblements",
+          "auteur": "Amélie Nothomb",
+          "annee": 1999,
+          "resume": "Inspiré de l'expérience vécue par l'autrice au Japon au début des années 1990",
+          "categorie": 1
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: id
+      value: "1"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,0 +1,25 @@
+info:
+  name: Création d'un livre
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://localhost:8000/api/livres
+  body:
+    type: json
+    data: |-
+      {
+          "titre": "Stupeur et Tremblements",
+          "auteur": "Amélie Nothomb",
+          "annee": 1999,
+          "categorie": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
