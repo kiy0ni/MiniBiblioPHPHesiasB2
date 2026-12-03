@@ -1,3 +1,32 @@
-body {
-    background-color: skyblue;
+* {
+    box-sizing: border-box;
 }
+
+body {
+    margin: 0;
+    padding: 2rem 1rem;
+    background-color: #f4f5f7;
+    color: #1f2933;
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+form label {
+    font-weight: 600;
+    margin-right : 0.5rem;
+}
+
+form input,form select,form textarea {
+    padding: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+form button {
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 5px;
+    background-color: #000000;
+    color: white;
+    cursor: pointer;
+}
+
