@@ -4,6 +4,7 @@
 
 {% block body %}
     <h1>{{ livre.titre }} - {{ livre.auteur }}</h1>
+    <h2>Année de publication: {{ livre.annee }}</h2>
     <h2>Catégorie: {{ livre.categorie.nom }}</h2>
 
     {% if livre.resume is not null %}
