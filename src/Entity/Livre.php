@@ -31,6 +31,7 @@ class Livre
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $resume = null;
 
+    #[Assert\NotNull]
     #[ORM\ManyToOne(inversedBy: 'livres')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Categorie $categorie = null;
@@ -45,7 +46,7 @@ class Livre
         return $this->titre;
     }
 
-    public function setTitre(string $titre): static
+    public function setTitre(?string $titre): static
     {
         $this->titre = $titre;
 
@@ -57,7 +58,7 @@ class Livre
         return $this->auteur;
     }
 
-    public function setAuteur(string $auteur): static
+    public function setAuteur(?string $auteur): static
     {
         $this->auteur = $auteur;
 
@@ -69,7 +70,7 @@ class Livre
         return $this->annee;
     }
 
-    public function setAnnee(int $annee): static
+    public function setAnnee(?int $annee): static
     {
         $this->annee = $annee;
 

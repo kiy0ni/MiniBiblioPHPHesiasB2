@@ -71,6 +71,7 @@ final class LivreController extends AbstractController
 
         return $this->render('livre/modify.html.twig', [
             'form' => $form,
+            'livre' => $livre
         ]);
     }
 
